@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx" fx:controller="cl.activafit.controller.SocioController">
+<left><VBox spacing="8" minWidth="340"><padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+<GridPane hgap="8" vgap="6">
+  <Label text="Nombre" minWidth="100" GridPane.rowIndex="0"/> <TextField fx:id="nombre"  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+  <Label text="Teléfono" minWidth="100" GridPane.rowIndex="1"/> <TextField fx:id="telefono"  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+</GridPane>
+<HBox spacing="6"><Button text="Registrar" onAction="#registrar"/><Button text="Editar" onAction="#editar"/><Button text="Eliminar" onAction="#eliminar"/><Button text="Limpiar" onAction="#limpiar"/></HBox>
+</VBox></left>
+<center><VBox spacing="8"><padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+<TextField fx:id="buscar" promptText="Buscar socio"/>
+<TableView fx:id="tabla" VBox.vgrow="ALWAYS"/></VBox></center>
+</BorderPane>
