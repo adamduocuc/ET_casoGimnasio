@@ -7,7 +7,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class MembresiaTest {
-    private final Socio socio = new Socio("Socio Demo", "000000001");
+    private final Socio socio = new Socio("Camila Rojas Fuentes", "987412563");
     private final LocalDate hoy = LocalDate.of(2026, 12, 1);
 
     @Test void calculaCostosDelEjemplo() {
