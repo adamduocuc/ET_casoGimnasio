@@ -1,0 +1,47 @@
+# ActivaFit
+
+ActivaFit es una aplicación de escritorio para la gestión de socios y membresías de un gimnasio. Permite organizar la información de los socios, registrar sus membresías y calcular el costo de los servicios contratados según las características de cada plan.
+
+## Objetivo del proyecto
+
+Centralizar la administración de las membresías del gimnasio mediante una interfaz gráfica que facilite la consulta, el registro y la edición de información. El sistema relaciona cada membresía con su socio y aplica las reglas de cálculo y validación correspondientes.
+
+## Funcionalidades principales
+
+- Registro y edición de membresías asociadas a un socio.
+- Consulta de la información de socios y membresías.
+- Gestión de distintos tipos de membresía y sus características particulares.
+- Cálculo del costo según el plan y la cantidad de meses contratados.
+- Aplicación de descuentos de acuerdo con la cantidad de membresías del socio.
+- Validación de códigos, nombres, teléfonos y cantidades ingresadas.
+- Almacenamiento de la información en una base de datos relacional.
+
+## Tipos de membresía
+
+| Tipo | Descripción |
+| --- | --- |
+| **Libre** | Considera la jornada elegida y la opción de incluir un casillero. Estas características determinan su valor mensual. |
+| **Clases** | Considera la cantidad de clases mensuales y la disciplina seleccionada. La modalidad pilates incorpora un cargo adicional. |
+| **Personalizada** | Considera la cantidad de sesiones mensuales y la duración de cada sesión para determinar su costo. |
+
+## Costos y descuentos
+
+El costo base de una membresía se obtiene multiplicando su valor mensual por la cantidad de meses contratados. Cada tipo de membresía calcula su valor mensual a partir de sus propios atributos.
+
+La regla de descuento R4 aplica una rebaja del **10 %** al costo de cada membresía cuando el socio tiene **tres o más membresías asociadas**.
+
+## Información administrada
+
+La información se organiza en tres entidades principales:
+
+- **Socio:** almacena el identificador, el nombre y el teléfono de la persona inscrita.
+- **Tipo de membresía:** identifica las categorías Libre, Clases y Personalizada.
+- **Membresía:** almacena su código único, socio, tipo, fecha de inicio, duración, estado y atributos específicos del plan.
+
+Un socio puede estar asociado a varias membresías. Cada membresía pertenece a un socio y a un tipo determinado.
+
+## Desarrollo y organización
+
+El proyecto está desarrollado en **Java**, con una interfaz gráfica construida con **JavaFX y FXML**, y utiliza **MySQL** para almacenar los datos. **Maven** organiza las dependencias del proyecto.
+
+La aplicación distribuye sus responsabilidades entre las vistas, los controladores, las reglas de negocio y el acceso a datos. Su modelo utiliza programación orientada a objetos para representar los socios y los distintos tipos de membresía, compartiendo los atributos comunes y definiendo los cálculos propios de cada plan.
