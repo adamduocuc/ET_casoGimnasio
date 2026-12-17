@@ -3,8 +3,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx" fx:controller="cl.activafit.controller.MembresiaController">
-<left><VBox spacing="8" minWidth="340"><padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+<BorderPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx" fx:controller="cl.activafit.controller.MembresiaController" stylesheets="@activafit.css">
+  <left><VBox spacing="8" minWidth="340" visible="false" managed="false"><padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
 <GridPane hgap="8" vgap="6">
   <Label text="Socio" minWidth="100" GridPane.rowIndex="0"/> <ComboBox fx:id="socio"  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
   <Label text="Código" minWidth="100" GridPane.rowIndex="1"/> <TextField fx:id="codigo" promptText="GYM-0001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
@@ -28,6 +28,6 @@
 <HBox spacing="6"><Button text="Registrar" onAction="#registrar"/><Button text="Editar" onAction="#editar"/><Button text="Eliminar" onAction="#eliminar"/><Button text="Limpiar" onAction="#limpiar"/></HBox>
 </VBox></left>
 <center><VBox spacing="8"><padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-<HBox spacing="6"><TextField fx:id="buscar" promptText="Código, socio o tipo" HBox.hgrow="ALWAYS"/><ComboBox fx:id="filtroEstado"/></HBox>
+  <HBox spacing="6"><TextField fx:id="buscar" promptText="Buscar membresía" HBox.hgrow="ALWAYS"/><ComboBox fx:id="filtroEstado"/><Button text="Nueva membresía" styleClass="primary-button" onAction="#registrar"/><Button text="Editar selección" onAction="#editar"/><Button text="Eliminar" onAction="#eliminar"/></HBox>
 <TableView fx:id="tabla" VBox.vgrow="ALWAYS"/></VBox></center>
 </BorderPane>

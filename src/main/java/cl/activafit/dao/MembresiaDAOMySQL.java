@@ -90,6 +90,77 @@ public class MembresiaDAOMySQL implements MembresiaDAO {
         }
     }
 
+    @Override
+    public boolean insertarConSocioNuevo(Membresia m)
+            throws SQLException {
+
+        String sqlMembresia =
+                "INSERT INTO membresia(" +
+                        "id_tipo, id_socio, fecha_inicio, duracion_meses, " +
+                        "estado, jornada, incluye_casillero, " +
+                        "clases_mensuales, disciplina, " +
+                        "sesiones_mensuales, duracion_sesion, codigo) " +
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)";
+
+        try (Connection conexion = Conexion.abrir()) {
+
+            conexion.setAutoCommit(false);
+
+            try {
+                int idSocioNuevo;
+
+                String sqlSocio =
+                        "INSERT INTO socio(nombre, telefono) VALUES(?,?)";
+
+                try (PreparedStatement ps =
+                             conexion.prepareStatement(
+                                     sqlSocio,
+                                     Statement.RETURN_GENERATED_KEYS)) {
+
+                    ps.setString(1, m.getSocio().getNombre());
+                    ps.setString(2, m.getSocio().getTelefono());
+
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException("No se guardó el socio.");
+                    }
+
+                    try (ResultSet claves = ps.getGeneratedKeys()) {
+
+                        if (!claves.next()) {
+                            throw new SQLException(
+                                    "No se obtuvo el ID del socio.");
+                        }
+
+                        idSocioNuevo = claves.getInt(1);
+                    }
+                }
+
+
+                Object[] valores = datos(m);
+                valores[1] = idSocioNuevo;
+
+                if (escribir(conexion, sqlMembresia, valores) != 1) {
+                    throw new SQLException(
+                            "No se guardó la membresía.");
+                }
+
+                conexion.commit();
+
+                return true;
+
+            } catch (SQLException | RuntimeException e) {
+
+
+                try {
+                    conexion.rollback();
+                } catch (SQLException errorRollback) {
+                    e.addSuppressed(errorRollback);
+                }
+
+                throw e;
+            }
+        }
+    }
     private int escribir(Connection c, String sql, Object... datos) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             for (int i = 0; i < datos.length; i++) ps.setObject(i + 1, datos[i]);

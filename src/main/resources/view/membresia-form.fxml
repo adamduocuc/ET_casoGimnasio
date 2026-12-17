@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx/17"
+            fx:controller="cl.activafit.controller.MembresiaFormularioController"
+            stylesheets="@activafit.css" styleClass="content-root">
+    <top>
+        <VBox spacing="5" styleClass="dialog-header">
+            <padding><Insets top="22" right="28" bottom="18" left="28"/></padding>
+            <Label fx:id="tituloFormulario" text="Nueva membresía" styleClass="dialog-title"/>
+            <Label text="Completa los datos para registrar o editar un plan" styleClass="dialog-subtitle"/>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+            <content>
+                <VBox spacing="18" styleClass="dialog-content">
+                    <padding><Insets top="18" right="28" bottom="20" left="28"/></padding>
+                    <VBox spacing="12" styleClass="dialog-section">
+                        <Label text="01  DATOS DEL SOCIO" styleClass="section-kicker"/>
+                        <CheckBox fx:id="nuevoSocio" text="Registrar socio nuevo" styleClass="new-socio-toggle"/>
+                        <VBox fx:id="panelSocioExistente" spacing="6">
+                            <Label text="Selecciona un socio existente" styleClass="field-label"/>
+                            <ComboBox fx:id="socio" promptText="Elegir socio" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox fx:id="panelSocioNuevo" spacing="10">
+                            <VBox spacing="5">
+                                <Label text="Nombre completo" styleClass="field-label"/>
+                                <TextField fx:id="nombreNuevo" promptText="Nombre y apellidos"/>
+                            </VBox>
+                            <VBox spacing="5">
+                                <Label text="Teléfono de 9 dígitos" styleClass="field-label"/>
+                                <TextField fx:id="telefonoNuevo" promptText="Ej. 987654321"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                    <VBox spacing="11" styleClass="dialog-section">
+                        <Label text="02  INFORMACIÓN DEL PLAN" styleClass="section-kicker"/>
+                        <GridPane hgap="15" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                            </columnConstraints>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                <Label text="Código único" styleClass="field-label"/>
+                                <TextField fx:id="codigo" promptText="GYM-0004"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                <Label text="Tipo de membresía" styleClass="field-label"/>
+                                <ComboBox fx:id="tipo" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                                <Label text="Fecha de inicio" styleClass="field-label"/>
+                                <DatePicker fx:id="inicio" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                <Label text="Duración en meses (1–12)" styleClass="field-label"/>
+                                <TextField fx:id="meses" promptText="Ej. 2"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                                <Label text="Estado" styleClass="field-label"/>
+                                <ComboBox fx:id="estado" maxWidth="Infinity"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                    <VBox spacing="11" styleClass="dialog-section">
+                        <Label text="03  CARACTERÍSTICAS DEL PLAN" styleClass="section-kicker"/>
+                        <GridPane fx:id="panelLibre" hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                <Label text="Jornada" styleClass="field-label"/>
+                                <ComboBox fx:id="jornada" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                <Label text="Casillero" styleClass="field-label"/>
+                                <CheckBox fx:id="locker" text="Incluye casillero"/>
+                            </VBox>
+                        </GridPane>
+                        <GridPane fx:id="panelClases" hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                <Label text="Clases mensuales (1–20)" styleClass="field-label"/>
+                                <TextField fx:id="clases" promptText="Ej. 8"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                <Label text="Disciplina" styleClass="field-label"/>
+                                <ComboBox fx:id="disciplina" maxWidth="Infinity"/>
+                            </VBox>
+                        </GridPane>
+                        <GridPane fx:id="panelPersonalizada" hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                <Label text="Sesiones mensuales (1–12)" styleClass="field-label"/>
+                                <TextField fx:id="sesiones" promptText="Ej. 4"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                <Label text="Duración de cada sesión" styleClass="field-label"/>
+                                <ComboBox fx:id="minutos" maxWidth="Infinity"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="dialog-footer">
+            <padding><Insets top="14" right="28" bottom="16" left="28"/></padding>
+            <Button text="Cancelar" onAction="#cancelar" styleClass="secondary-button"/>
+            <Button text="Guardar membresía" onAction="#guardar" styleClass="primary-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

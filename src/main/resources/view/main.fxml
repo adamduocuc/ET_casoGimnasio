@@ -3,6 +3,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx" fx:id="raiz" fx:controller="cl.activafit.controller.MainController">
+<BorderPane xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx" fx:id="raiz" fx:controller="cl.activafit.controller.MainController" stylesheets="@activafit.css">
 <top><ToolBar><Button text="Membresías" onAction="#verMembresias"/><Button text="Socios" onAction="#verSocios"/></ToolBar></top>
 </BorderPane>

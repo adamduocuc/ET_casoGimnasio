@@ -12,18 +12,35 @@ import javafx.scene.layout.GridPane;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
+import java.io.IOException;
+import java.net.URL;
 
 public class MembresiaController {
-    @FXML private ComboBox<Socio> socio;
-    @FXML private ComboBox<Estado> estado;
-    @FXML private ComboBox<String> tipo, disciplina, filtroEstado;
-    @FXML private ComboBox<Jornada> jornada;
-    @FXML private ComboBox<Integer> minutos;
-    @FXML private TextField codigo, meses, clases, sesiones, buscar;
-    @FXML private DatePicker inicio;
-    @FXML private CheckBox locker;
-    @FXML private GridPane panelLibre, panelClases, panelPersonalizada;
-    @FXML private TableView<Membresia> tabla;
+    @FXML
+    private ComboBox<Socio> socio;
+    @FXML
+    private ComboBox<Estado> estado;
+    @FXML
+    private ComboBox<String> tipo, disciplina, filtroEstado;
+    @FXML
+    private ComboBox<Jornada> jornada;
+    @FXML
+    private ComboBox<Integer> minutos;
+    @FXML
+    private TextField codigo, meses, clases, sesiones, buscar;
+    @FXML
+    private DatePicker inicio;
+    @FXML
+    private CheckBox locker;
+    @FXML
+    private GridPane panelLibre, panelClases, panelPersonalizada;
+    @FXML
+    private TableView<Membresia> tabla;
 
     private final MembresiaRepository repository = new MembresiaRepository();
     private final SocioRepository socios = new SocioRepository();
@@ -32,7 +49,8 @@ public class MembresiaController {
 
     private Map<Integer, Integer> cantidades = new HashMap<>();
 
-    @FXML private void initialize() {
+    @FXML
+    private void initialize() {
         estado.getItems().setAll(Estado.values());
         tipo.getItems().setAll("Libre", "Clases", "Personalizada");
         disciplina.getItems().setAll("SPINNING", "FUNCIONAL", "PILATES");
@@ -60,27 +78,32 @@ public class MembresiaController {
         Vistas.ejecutar(this::refrescar);
     }
 
-    @FXML private void registrar() {
+    @FXML
+    private void registrar() {
+        Vistas.ejecutar(() -> abrirFormulario(null));
+    }
+
+
+    @FXML
+    private void editar() {
+
         Vistas.ejecutar(() -> {
-            if (tabla.getSelectionModel().getSelectedItem() != null)
-                throw new IllegalArgumentException("Presiona Limpiar antes de registrar una membresía nueva.");
-            repository.registrar(leerFormulario());
-            limpiar();
-            refrescar();
+
+            Membresia seleccionada =
+                    tabla.getSelectionModel().getSelectedItem();
+
+            if (seleccionada == null) {
+                throw new IllegalArgumentException(
+                        "Selecciona una membresía antes de editar.");
+            }
+
+            abrirFormulario(seleccionada);
         });
     }
 
-    @FXML private void editar() {
-        Vistas.ejecutar(() -> {
-            if (tabla.getSelectionModel().getSelectedItem() == null)
-                throw new IllegalArgumentException("Selecciona una membresía antes de editar.");
-            repository.actualizar(leerFormulario());
-            limpiar();
-            refrescar();
-        });
-    }
 
-    @FXML private void eliminar() {
+    @FXML
+    private void eliminar() {
         Vistas.ejecutar(() -> {
             Membresia m = tabla.getSelectionModel().getSelectedItem();
             if (m == null) throw new IllegalArgumentException("Selecciona una membresía antes de eliminar.");
@@ -91,7 +114,8 @@ public class MembresiaController {
         });
     }
 
-    @FXML private void limpiar() {
+    @FXML
+    private void limpiar() {
         tabla.getSelectionModel().clearSelection();
         codigo.clear();
         meses.clear();
@@ -175,5 +199,52 @@ public class MembresiaController {
         tabla.refresh();
     }
 
-    private static String pesos(int valor) { return "$" + String.format("%,d", valor).replace(',', '.'); }
+    private static String pesos(int valor) {
+        return "$" + String.format("%,d", valor).replace(',', '.');
+    }
+
+    private void abrirFormulario(Membresia actual) {
+
+        try {
+            URL ruta = getClass().getResource(
+                    "/view/membresia-form.fxml");
+
+            if (ruta == null) {
+                throw new IllegalArgumentException(
+                        "No se encontró membresia-form.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(ruta);
+
+            Parent root = loader.load();
+
+            MembresiaFormularioController formulario =
+                    loader.getController();
+
+
+            formulario.configurar(actual, this::refrescar);
+
+            Stage ventana = new Stage();
+
+            ventana.initOwner(tabla.getScene().getWindow());
+
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.setTitle(
+                    actual == null
+                            ? "ActivaFit - Nueva membresía"
+                            : "ActivaFit - Editar membresía"
+            );
+
+            ventana.setScene(new Scene(root, 650, 685));
+
+            ventana.showAndWait();
+
+        } catch (IOException e) {
+            throw new IllegalArgumentException(
+                    "Error al abrir el formulario: " + e.getMessage(), e);
+        }
+    }
+
 }
+

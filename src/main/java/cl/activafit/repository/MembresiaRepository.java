@@ -27,6 +27,31 @@ public class MembresiaRepository {
             throw new RepositoryException("No se pudo registrar la membresía.", e);
         }
     }
+    public void registrarConSocioNuevo(Membresia m) {
+
+        if (m.getSocio().getId() != 0) {
+            throw new IllegalArgumentException(
+                    "El socio debe ser nuevo para esta operación.");
+        }
+
+        try {
+
+            if (dao.existe(m.getCodigo())) {
+                throw new IllegalArgumentException(
+                        "Ya existe una membresía con ese código.");
+            }
+
+            if (!dao.insertarConSocioNuevo(m)) {
+                throw new RepositoryException(
+                        "No se pudo registrar la membresía.");
+            }
+
+        } catch (SQLException e) {
+
+            throw new RepositoryException(
+                    "No se pudieron guardar el socio y la membresía.", e);
+        }
+    }
 
     public void actualizar(Membresia m) {
         try {
