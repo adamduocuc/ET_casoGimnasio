@@ -45,3 +45,42 @@ Un socio puede estar asociado a varias membresías. Cada membresía pertenece a 
 El proyecto está desarrollado en **Java**, con una interfaz gráfica construida con **JavaFX y FXML**, y utiliza **MySQL** para almacenar los datos. **Maven** organiza las dependencias del proyecto.
 
 La aplicación distribuye sus responsabilidades entre las vistas, los controladores, las reglas de negocio y el acceso a datos. Su modelo utiliza programación orientada a objetos para representar los socios y los distintos tipos de membresía, compartiendo los atributos comunes y definiendo los cálculos propios de cada plan.
+
+
+## Arquitectura
+Vista (FXML) > Controller > Repository > DAO (interfaz) > DAOMySQL > MySQL
+## MER
+```mermaid
+erDiagram
+  socio ||--o{ membresia : tiene
+  tipo_membresia ||--o{ membresia : clasifica
+  socio { int id PK
+    string nombre
+    string telefono }
+  tipo_membresia { int id_tipo PK
+    string descripcion UK }
+  membresia { int id PK
+    int id_tipo FK
+    int id_socio FK
+    string codigo UK
+    date fecha_inicio
+    int duracion_meses
+    string estado
+    string jornada
+    int incluye_casillero
+    int clases_mensuales
+    string disciplina
+    int sesiones_mensuales
+    int duracion_sesion }
+```
+
+## Diagrama de clases
+```mermaid
+classDiagram
+  Beneficios <|.. Membresia
+  Membresia <|-- MembresiaLibre
+  Membresia <|-- MembresiaClases
+  Membresia <|-- MembresiaPersonalizada
+  Socio "1" <-- "0..*" Membresia
+```
+
