@@ -83,4 +83,21 @@ classDiagram
   Membresia <|-- MembresiaPersonalizada
   Socio "1" <-- "0..*" Membresia
 ```
+## Cómo ejecutar
+1. Instalar y encender MySQL 8.
+2. Ejecutar `sql/activafit.sql` en MySQL Workbench.
+3. Escribir el usuario y la clave de MySQL en `src/main/resources/db.properties`.
+4. Abrir la carpeta con `pom.xml` en IntelliJ, con JDK 17 o superior, y esperar a Maven.
+5. Ejecutar la clase `cl.activafit.Main`.
 
+## Validaciones
+| Dato rechazado | Dónde se comprueba | Mensaje al usuario |
+|---|---|---|
+| Código distinto de GYM-0000 | `Validador.codigo` | El código debe tener el formato GYM-0001. |
+| Código repetido | `MembresiaRepository.registrar` | Ya existe una membresía con ese código. |
+| Duración fuera de 1 a 12 | `Validador.entero` | La duración debe estar entre 1 y 12 meses. |
+| Sesiones o clases no numéricas | `Validador.entero` | Ingresa una cantidad entera entre 1 y 12 (o 20 en clases). |
+| Teléfono sin 9 dígitos | `Validador.telefono` | El teléfono debe contener exactamente 9 dígitos. |
+| Nombre de menos de 3 letras | `Validador.nombre` | El nombre debe tener entre 3 y 80 caracteres. |
+| Editar sin seleccionar fila | `MembresiaController.editar` | Selecciona una membresía antes de editar. |
+| Borrar socio con membresías | `SocioRepository.eliminar` | El socio tiene membresías. Elimínalas primero. |
