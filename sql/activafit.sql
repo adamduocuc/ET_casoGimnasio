@@ -33,8 +33,8 @@ CREATE TABLE membresia (
 INSERT INTO tipo_membresia VALUES (1,'Libre'), (2,'Clases'), (3,'Personalizada');
 INSERT INTO socio(id, nombre, telefono) VALUES
  (1,'Camila Rojas Fuentes','987412563'),
- (2,'Matías González Soto','956238741'),
- (3,'Valentina Muñoz Díaz','974105829');
+ (2,'Maturicio González Soto','956238741'),
+ (3,'Valentin Muñoz Díaz','974105829');
 INSERT INTO membresia(id_tipo,id_socio,codigo,fecha_inicio,duracion_meses,estado,jornada,incluye_casillero,clases_mensuales,disciplina,sesiones_mensuales,duracion_sesion) VALUES
  (1,1,'GYM-0001','2026-12-01',2,'REGISTRADA','TARDE',1,NULL,NULL,NULL,NULL),
  (2,1,'GYM-0002','2026-12-01',1,'REGISTRADA',NULL,NULL,8,'PILATES',NULL,NULL),
